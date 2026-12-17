@@ -1,0 +1,403 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --cyan: #35f4ff;
+  --pink: #ff3d9a;
+  --bg: #070b1d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: fixed;
+  z-index: 3;
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.brand {
+  font: 900 19px Orbitron;
+  color: white;
+  text-shadow: 0 0 18px #19dfff;
+}
+
+.brand b {
+  color: var(--cyan);
+}
+
+.brand small {
+  display: block;
+  font: 700 9px Rajdhani;
+  letter-spacing: 4px;
+  color: #9bb8df;
+}
+
+.race-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.pill {
+  min-width: 100px;
+  padding: 8px 14px;
+  background: #07152cbb;
+  border: 1px solid #35f4ff77;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.pill small {
+  display: block;
+  font: 700 9px Orbitron;
+  color: #91b7d8;
+}
+
+.pill strong {
+  display: block;
+  font: 700 19px Orbitron;
+  color: var(--cyan);
+}
+
+.opponent {
+  border-color: #ff3d9a77;
+}
+
+.opponent strong {
+  color: #ff77b7;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 9px Orbitron;
+  color: #a9c2e4;
+}
+
+.connection i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: orange;
+}
+
+.connection i.online {
+  background: #4cffaa;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #020617a8;
+  backdrop-filter: blur(7px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.glass-card {
+  width: min(94vw, 460px);
+  padding: 34px 30px;
+  border: 1px solid #40eaff88;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    #0d1e41,
+    #050a1d
+  );
+  box-shadow: 0 0 55px #00cfff28;
+  text-align: center;
+}
+
+.eyebrow {
+  font: 700 9px Orbitron;
+  letter-spacing: 3px;
+  color: var(--cyan);
+}
+
+h1, h2 {
+  font-family: Orbitron;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 45px;
+}
+
+h1 span, h2 span {
+  color: var(--cyan);
+}
+
+.subtitle {
+  color: #a9c4e5;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font: 700 10px Orbitron;
+  color: #9cb6d9;
+  margin: 16px 0 7px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #37628a;
+  border-radius: 9px;
+  background: #061128;
+  color: white;
+  font: 600 16px Rajdhani;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--cyan);
+}
+
+.lobby-actions {
+  display: grid;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.join-row {
+  display: flex;
+  gap: 9px;
+}
+
+.join-row input {
+  text-align: center;
+  letter-spacing: 4px;
+}
+
+button {
+  font-family: Orbitron;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary, .secondary, .copy-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 14px 17px;
+  color: #041323;
+  background: linear-gradient(100deg, #35f4ff, #7b9cff);
+  font-size: 11px;
+}
+
+.primary:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: linear-gradient(100deg, #ff3d9a, #ff9bca);
+  min-width: 100px;
+}
+
+.copy-button {
+  background: #102d4a;
+  color: var(--cyan);
+  border: 1px solid #35f4ff66;
+}
+
+.message {
+  min-height: 22px;
+  color: #a8c6e6;
+  font-size: 14px;
+  margin: 16px 0;
+}
+
+.howto {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff18;
+  padding-top: 15px;
+  color: #7fa1c8;
+  font: 700 8px Orbitron;
+}
+
+.players {
+  margin: 23px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.player-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  background: #06152c;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #0d4153;
+  color: var(--cyan);
+}
+
+.rival-avatar {
+  background: #421b3a;
+  color: #ff78b9;
+}
+
+.player-slot b, .player-slot small {
+  display: block;
+}
+
+.player-slot em {
+  margin-left: auto;
+  font: 700 8px Orbitron;
+  color: #7f9fbd;
+  font-style: normal;
+}
+
+.text-button {
+  display: block;
+  margin: 14px auto 0;
+  border: 0;
+  background: transparent;
+  color: #8da9ce;
+  font-size: 9px;
+  padding: 9px;
+}
+
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.countdown span {
+  font: 900 150px Orbitron;
+  color: var(--cyan);
+  text-shadow: 0 0 45px #00eaff;
+}
+
+.result-scores {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 24px 0;
+}
+
+.result-scores b {
+  display: block;
+  font: 800 25px Orbitron;
+  color: var(--cyan);
+  margin-top: 8px;
+}
+
+.mobile-controls {
+  position: fixed;
+  z-index: 4;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mobile-controls button {
+  width: 51px;
+  height: 49px;
+  border-radius: 13px;
+  border: 1px solid #35f4ff88;
+  background: #06172cbb;
+  color: var(--cyan);
+  font-size: 20px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  background: #101f3a;
+  border: 1px solid #35f4ff66;
+  opacity: 0;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media(max-width:600px) {
+  .hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .pill {
+    min-width: 70px;
+    padding: 6px 8px;
+  }
+
+  .pill strong {
+    font-size: 14px;
+  }
+
+  .glass-card {
+    padding: 28px 20px;
+  }
+}
