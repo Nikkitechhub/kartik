@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>NEON RUSH 3D Multiplayer</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="game"></div>
+
+  <header class="hud">
+
+    <div class="brand">
+      ⚡ NEON <b>RUSH</b>
+      <small>DUO RACE</small>
+    </div>
+
+    <div class="race-stats">
+      <div class="pill">
+        <small>YOU</small>
+        <strong id="my-score">000000</strong>
+      </div>
+
+      <div class="pill opponent">
+        <small>RIVAL</small>
+        <strong id="op-score">000000</strong>
+      </div>
+    </div>
+
+    <div class="connection">
+      <i id="connection-dot"></i>
+      <span id="connection-label">CONNECTING</span>
+    </div>
+
+  </header>
+
+  <main id="lobby" class="overlay">
+
+    <section class="glass-card lobby-card">
+
+      <div class="eyebrow">
+        REAL-TIME ONLINE RACING
+      </div>
+
+      <h1>NEON <span>RUSH</span></h1>
+
+      <p class="subtitle">
+        Two runners. One track. One winner.
+      </p>
+
+      <label for="player-name">
+        YOUR RUNNER NAME
+      </label>
+
+      <input id="player-name"
+        maxlength="16"
+        value="Player 1">
+
+      <div class="lobby-actions">
+
+        <button id="create-room" class="primary">
+          CREATE ROOM
+        </button>
+
+        <div class="join-row">
+
+          <input id="room-code"
+            maxlength="5"
+            placeholder="ROOM CODE">
+
+          <button id="join-room" class="secondary">
+            JOIN
+          </button>
+
+        </div>
+
+      </div>
+
+      <div id="lobby-message" class="message">
+        Connecting to server...
+      </div>
+
+      <div class="howto">
+        <span>← → CHANGE LANE</span>
+        <span>↑ JUMP</span>
+        <span>↓ SLIDE</span>
+      </div>
+
+    </section>
+  </main>
+
+  <main id="room-panel" class="overlay hidden">
+
+    <section class="glass-card room-card">
+
+      <div class="eyebrow">PRIVATE RACE ROOM</div>
+
+      <h2>ROOM <span id="room-code-display">-----</span></h2>
+
+      <p class="subtitle">
+        Share this code with your friend.
+      </p>
+
+      <button id="copy-code" class="copy-button">
+        COPY ROOM CODE
+      </button>
+
+      <div class="players">
+
+        <div class="player-slot">
+          <div class="avatar">⚡</div>
+          <div>
+            <b id="slot-me">You</b>
+            <small>YOU</small>
+          </div>
+          <em id="ready-me">CONNECTED</em>
+        </div>
+
+        <div class="player-slot">
+          <div class="avatar rival-avatar">✦</div>
+          <div>
+            <b id="slot-op">Waiting for rival...</b>
+            <small>PLAYER 2</small>
+          </div>
+          <em id="ready-op">WAITING</em>
+        </div>
+
+      </div>
+
+      <p id="room-message" class="message">
+        Waiting for another runner...
+      </p>
+
+      <button id="ready-button" class="primary" disabled>
+        READY TO RACE
+      </button>
+
+      <button id="leave-room" class="text-button">
+        LEAVE ROOM
+      </button>
+
+    </section>
+  </main>
+
+  <main id="countdown" class="countdown hidden">
+    <span id="count-number">3</span>
+    <small>GET READY</small>
+  </main>
+
+  <main id="result" class="overlay hidden">
+
+    <section class="glass-card result-card">
+
+      <div class="eyebrow">RACE COMPLETE</div>
+
+      <h1 id="result-title">VICTORY!</h1>
+
+      <p id="result-detail" class="subtitle">
+        You won the race.
+      </p>
+
+      <div class="result-scores">
+
+        <div>
+          <small>YOUR SCORE</small>
+          <b id="result-mine">0</b>
+        </div>
+
+        <div>
+          <small>RIVAL SCORE</small>
+          <b id="result-rival">0</b>
+        </div>
+
+      </div>
+
+      <button id="race-again" class="primary">
+        RACE AGAIN
+      </button>
+
+      <button id="back-lobby" class="text-button">
+        BACK TO LOBBY
+      </button>
+
+    </section>
+  </main>
+
+  <div class="mobile-controls">
+
+    <button data-key="left">◀</button>
+    <button data-key="jump">▲</button>
+    <button data-key="slide">▼</button>
+    <button data-key="right">▶</button>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="game.js"></script>
+
+</body>
+</html>
